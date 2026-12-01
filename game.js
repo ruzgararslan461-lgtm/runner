@@ -311,17 +311,6 @@ function drawTrains() {
                     ctx.fillRect(x + halfWidth * 0.42, y + carHeight * 0.13, 9 * scale, 8 * scale);
                     ctx.fillStyle = "#fbbf24";
                     ctx.fillRect(x - 8 * scale, y + carHeight * 0.32, 16 * scale, 8 * scale);
-
-                    if (!train.coinCollected) {
-                        const coinY = carTop - 12 * scale;
-                        ctx.fillStyle = "#ffd700";
-                        ctx.beginPath();
-                        ctx.arc(x, coinY, 11 * scale, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.strokeStyle = "#fff2a6";
-                        ctx.lineWidth = 3 * scale;
-                        ctx.stroke();
-                    }
                 }
             }
     }
@@ -401,8 +390,7 @@ function spawnObstacle(obstacleLane = Math.floor(Math.random() * 3)) {
 function spawnTrainWave() {
     trains.push({
         lane: Math.floor(Math.random() * lanes.length),
-        y: roadTopY,
-        coinCollected: false
+        y: roadTopY
     });
 }
 
@@ -571,12 +559,7 @@ function gameLoop(time) {
             train.y > 535 &&
             train.y < 645
         ) {
-            if (jumpTimer <= 0) {
-                gameOver = true;
-            } else if (!train.coinCollected) {
-                coins++;
-                train.coinCollected = true;
-            }
+            gameOver = true;
         }
     }
 
