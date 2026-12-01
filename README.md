@@ -23,3 +23,6 @@ Bu proje statik dosyalardan oluştuğu için derleme veya özel bir GitHub Actio
 - Yukarı ok, `W` veya boşluk: zıpla
 - Aşağı ok veya `S`: kay
 - Oyun bittiğinde boşluk: yeniden başlat
+
+En yüksek skor tarayıcıda saklanır. 100 coin toplandığında havai fişek gösterisi başlar.
+Yaklaşık her 6 saniyede bir şeritte tren gelir. Trenin üzerinden zıplayarak geç ve çatısındaki coin'i topla. Diğer engelleri zıplayarak veya kayarak aş.
