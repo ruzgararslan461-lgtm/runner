@@ -20,6 +20,8 @@ canvas {
     background: #101b2b;
     border: 3px solid #00e5ff;
     border-radius: 10px;
-    width: 500px;
-    max-width: 95%;
+    display: block;
+    width: min(500px, 95vw);
+    height: auto;
+    margin: 0 auto;
 }
