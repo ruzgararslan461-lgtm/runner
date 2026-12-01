@@ -1,0 +1,25 @@
+body {
+    margin: 0;
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: #00e5ff;
+    margin-top: 30px;
+    font-size: 35px;
+}
+
+p {
+    color: #cbd5e1;
+}
+
+canvas {
+    background: #101b2b;
+    border: 3px solid #00e5ff;
+    border-radius: 10px;
+    width: 500px;
+    max-width: 95%;
+}
