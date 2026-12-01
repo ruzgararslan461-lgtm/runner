@@ -19,6 +19,7 @@ let score = 0;
 
 let jumpTimer = 0;
 let slideTimer = 0;
+let runPhase = 0;
 
 // Yolu çiz
 function drawRoad() {
@@ -79,6 +80,23 @@ function drawPlayer() {
         return;
     }
 
+    const stride = jumpTimer <= 0 ? Math.sin(runPhase) : 0;
+    const leftLift = Math.max(0, -stride) * 7;
+    const rightLift = Math.max(0, stride) * 7;
+
+    // Kolları gövdenin arkasında çiz
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x - 14, y - 39);
+    ctx.lineTo(x - 23 - stride * 8, y - 25);
+    ctx.lineTo(x - 18 - stride * 12, y - 12);
+    ctx.moveTo(x + 14, y - 39);
+    ctx.lineTo(x + 23 + stride * 8, y - 25);
+    ctx.lineTo(x + 18 + stride * 12, y - 12);
+    ctx.stroke();
+
     // Gövde
     ctx.fillStyle = "#00e5ff";
     ctx.fillRect(x - 18, y - 50, 36, 50);
@@ -95,14 +113,17 @@ function drawPlayer() {
     ctx.arc(x, y - 70, 15, Math.PI, 0);
     ctx.fill();
 
-    // Bacaklar
+    // Koşu sırasında bacakları ve ayakları zıt yönlerde salla
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 5;
+    ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(x - 8, y);
-    ctx.lineTo(x - 12, y + 12);
+    ctx.lineTo(x - 12 + stride * 5, y + 8 - leftLift * 0.4);
+    ctx.lineTo(x - 12 + stride * 12, y + 18 - leftLift);
     ctx.moveTo(x + 8, y);
-    ctx.lineTo(x + 12, y + 12);
+    ctx.lineTo(x + 12 - stride * 5, y + 8 - rightLift * 0.4);
+    ctx.lineTo(x + 12 - stride * 12, y + 18 - rightLift);
     ctx.stroke();
 }
 
@@ -243,6 +264,7 @@ function restartGame() {
     obstacleTimer = 0;
     jumpTimer = 0;
     slideTimer = 0;
+    runPhase = 0;
 
     gameOver = false;
     lastTime = performance.now();
@@ -262,6 +284,10 @@ function gameLoop(time) {
 
     jumpTimer = Math.max(0, jumpTimer - delta);
     slideTimer = Math.max(0, slideTimer - delta);
+
+    if (jumpTimer <= 0 && slideTimer <= 0) {
+        runPhase = (runPhase + delta * 12) % (Math.PI * 2);
+    }
 
     spawnTimer += delta;
     obstacleTimer += delta;
